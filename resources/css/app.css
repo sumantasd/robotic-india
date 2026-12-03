@@ -1,0 +1,70 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source "../**/*.blade.php";
+@source "../**/*.js";
+@source "../**/*.vue";
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Outfit', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+    --color-navy-primary: #062B59;
+    --color-navy-deep: #031C3D;
+    --color-blue-royal: #0757A6;
+    --color-gold-metallic: #D6A529;
+    --color-gold-light: #F1D477;
+    --color-ink-black: #111318;
+    --color-surface-light: #F7F8FA;
+    --color-body-text: #252B35;
+}
+
+.font-display {
+    font-family: var(--font-display);
+}
+
+.hero-scrim {
+    background:
+        linear-gradient(90deg, rgba(17, 19, 24, 0.92) 0%, rgba(6, 43, 89, 0.80) 32%, rgba(6, 43, 89, 0.42) 58%, rgba(6, 43, 89, 0.12) 86%),
+        linear-gradient(0deg, rgba(17, 19, 24, 0.45), transparent 38%);
+}
+
+.story-shade {
+    background:
+        linear-gradient(90deg, rgba(17, 19, 24, 0.90) 0%, rgba(6, 43, 89, 0.76) 44%, rgba(6, 43, 89, 0.28) 82%),
+        linear-gradient(0deg, rgba(17, 19, 24, 0.40), transparent 40%);
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.55s cubic-bezier(0.16, 1, 0.32, 1), transform 0.55s cubic-bezier(0.16, 1, 0.32, 1);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
