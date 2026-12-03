@@ -229,29 +229,34 @@ class FrontendCatalogService
     {
         return [
             [
-                'category' => 'Kitchen Chimneys',
-                'question' => 'Which kitchen chimney models does ROBOTIC INDIA currently offer?',
-                'answer' => 'ROBOTIC INDIA showcases three kitchen chimney models: ROBOTIC GALAXY, ROBOTIC NEXON, and our third approved kitchen chimney model.',
+                'category' => 'Product Range',
+                'question' => 'What types of products does ROBOTIC INDIA offer?',
+                'answer' => 'ROBOTIC INDIA focuses exclusively on kitchen chimneys for modern Indian homes. Our website is dedicated to helping homeowners and businesses explore our kitchen chimney collection without unrelated appliance categories.',
             ],
             [
-                'category' => 'Features & Technology',
-                'question' => 'Do all chimney models include AI Autoclean and LED lighting?',
-                'answer' => 'Dual LED lighting and digital displays are featured across the range, while AI Autoclean and specific intake designs vary by model. Please confirm model-specific features before ordering.',
+                'category' => 'Available Models',
+                'question' => 'Which kitchen chimney models are available?',
+                'answer' => 'Our approved collection currently includes ROBOTIC GALAXY, ROBOTIC NEXON, and our third curved-glass kitchen chimney model. You can view each model on the Kitchen Chimneys page and enquire for full verified specifications.',
             ],
             [
-                'category' => 'Dealer & Wholesale',
-                'question' => 'How can I become an authorized ROBOTIC INDIA Kitchen Chimney dealer?',
-                'answer' => 'Submit your business details through our Dealer Enquiry page or contact us directly at 99329 08036 / roboticindia29@gmail.com.',
+                'category' => 'Buying Guidance',
+                'question' => 'How do I choose a kitchen chimney for my kitchen?',
+                'answer' => 'Start by measuring the available space above your cooktop, considering your daily cooking habits, and reviewing the verified specifications of each model. Our team is also available via the Contact Us page to answer model-specific questions.',
             ],
             [
-                'category' => 'Quality & Certification',
-                'question' => 'Is ROBOTIC INDIA ISO certified?',
-                'answer' => 'Yes. ROBOTIC INDIA holds ISO 9001:2015 Quality Management System certification (Certificate No. QMS0261971).',
+                'category' => 'Installation',
+                'question' => 'What should I consider before installation?',
+                'answer' => 'Before installation, check the wall or cabinet space above your cooking area, the available power point, and the planned ducting or ventilation route. Confirm exact dimensional and installation requirements with our team before purchase.',
             ],
             [
-                'category' => 'Warranty & Support',
-                'question' => 'How do I request warranty or installation support for my kitchen chimney?',
-                'answer' => 'Visit our Warranty & Service page or contact our support desk at 99329 08036 / roboticindia29@gmail.com with your chimney model and purchase details.',
+                'category' => 'Product Enquiry',
+                'question' => 'How can I enquire about a specific model?',
+                'answer' => 'Every product detail page includes a direct Enquire Now option, or you can submit your requirements on the Contact Us page or reach us on 99329 08036 / roboticindia29@gmail.com.',
+            ],
+            [
+                'category' => 'Warranty & Service',
+                'question' => 'How can I contact ROBOTIC INDIA for warranty and service information?',
+                'answer' => 'Visit our Warranty & Service page to submit a service or warranty enquiry, or contact us directly on 99329 08036 / roboticindia29@gmail.com so our team can confirm the applicable terms for your model.',
             ],
         ];
     }

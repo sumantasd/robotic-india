@@ -20,8 +20,8 @@
         'ogImage' => $ogImage,
         'seoMeta' => $seoMeta ?? [],
     ])
-    <script type="application/ld+json">
-        {!! json_encode([
+    @php
+        $orgSchema = [
             '@context' => 'https://schema.org',
             '@type' => 'Organization',
             'name' => config('robotic.brand.name'),
@@ -29,8 +29,9 @@
             'logo' => asset(config('robotic.brand.logo_fallback')),
             'email' => config('robotic.brand.email'),
             'telephone' => config('robotic.brand.phone'),
-        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}
-    </script>
+        ];
+    @endphp
+    <script type="application/ld+json">{!! json_encode($orgSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
     @stack('structured-data')
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

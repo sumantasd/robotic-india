@@ -1,5 +1,5 @@
 <x-frontend::layout
-    title="Journal &amp; Buying Guides — ROBOTIC INDIA"
+    title="Journal & Buying Guides — ROBOTIC INDIA"
     description="Explore kitchen appliance guides, maintenance tips, and quality insights from ROBOTIC INDIA."
 >
     <section class="bg-[#031C3D] text-white py-14 sm:py-18">

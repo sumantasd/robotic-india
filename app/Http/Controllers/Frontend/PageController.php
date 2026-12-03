@@ -40,6 +40,7 @@ class PageController extends Controller
     {
         return view('frontend.pages.technology', [
             'technologies' => $this->catalog->technologies(),
+            'products' => $this->catalog->products(),
         ]);
     }
 
@@ -47,6 +48,7 @@ class PageController extends Controller
     {
         return view('frontend.pages.why-robotic', [
             'categories' => $this->catalog->categories(),
+            'products' => $this->catalog->products(),
         ]);
     }
 

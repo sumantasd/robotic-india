@@ -47,7 +47,7 @@
                 href="{{ route('contact', ['product' => $product['name']]) }}"
                 class="inline-flex items-center justify-center rounded-[2px] border border-[#062B59]/30 hover:border-[#062B59] text-[#062B59] px-3.5 py-2.5 text-[11px] font-bold uppercase tracking-wider transition-colors"
             >
-                Enquire
+                Enquire Now
             </a>
         </div>
     </div>

@@ -1,4 +1,4 @@
-<x-frontend::layout title="Terms &amp; Conditions — ROBOTIC INDIA">
+<x-frontend::layout title="Terms & Conditions — ROBOTIC INDIA">
     <section class="bg-[#031C3D] text-white py-12">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
             <x-frontend::breadcrumb :items="[['label' => 'Terms & Conditions']]" />

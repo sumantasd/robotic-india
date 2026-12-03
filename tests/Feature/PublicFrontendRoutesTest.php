@@ -21,35 +21,32 @@ class PublicFrontendRoutesTest extends TestCase
         $response = $this->get('/');
 
         $response->assertOk();
-        $response->assertSeeText('EXCLUSIVE KITCHEN CHIMNEYS');
-        $response->assertSeeText('POWERFUL PERFORMANCE.');
-        $response->assertSeeText('SMARTER KITCHENS.');
+        $response->assertSeeText('ROBOTIC INDIA KITCHEN CHIMNEYS');
+        $response->assertSeeText('A Better Kitchen Begins');
+        $response->assertSeeText('With a Better Chimney.');
         $response->assertSeeText('EXPLORE GALAXY');
         $response->assertSeeText('DESIGNED FOR MODERN KITCHENS');
-        $response->assertSeeText('ELEVATE YOUR');
-        $response->assertSeeText('KITCHEN EXPERIENCE.');
+        $response->assertSeeText('A Cleaner-Looking Kitchen.');
+        $response->assertSeeText('A More Enjoyable Cooking Space.');
         $response->assertSeeText('EXPLORE NEXON');
-        $response->assertSeeText('ROBOTIC INDIA COLLECTION');
-        $response->assertSeeText('SMART DESIGN.');
-        $response->assertSeeText('EVERYDAY COMFORT.');
-        $response->assertSeeText('EXPLORE PRODUCT');
-        $response->assertSeeText('MAKE AN ENQUIRY');
+        $response->assertSeeText('EXPLORE THE COLLECTION');
+        $response->assertSeeText('Thoughtful Kitchen Chimney');
+        $response->assertSeeText('Choices for Modern Homes.');
+        $response->assertSeeText('VIEW ALL CHIMNEYS');
+        $response->assertSeeText('ENQUIRE NOW');
         $response->assertSee('robotic-galaxy-hero.webp', false);
         $response->assertSee('robotic-nexon-hero.webp', false);
         $response->assertSee('robotic-third-chimney-hero.webp', false);
-        $response->assertSee('blog-chimney-guide.webp', false);
-        $response->assertSee('blog-chimney-technology.webp', false);
-        $response->assertSee('blog-quality-standards.webp', false);
         $response->assertSee('https://techgoogly.com', false);
         $response->assertSeeText('Developed By');
         $response->assertSeeText('Tech Googly');
         $response->assertDontSeeText('Proprietor: SAROJ SAMANTA.');
-        $response->assertSeeText('OUR KITCHEN CHIMNEY COLLECTION');
-        $response->assertSeeText('COMPARE OUR CHIMNEY MODELS');
+        $response->assertSeeText('OUR PRODUCT COLLECTION');
+        $response->assertSeeText('Explore Kitchen Chimneys by ROBOTIC INDIA.');
         $response->assertSeeText('ROBOTIC GALAXY');
         $response->assertSeeText('ROBOTIC NEXON');
-        $response->assertSeeText('GROW WITH ROBOTIC INDIA.');
-        $response->assertSeeText("LET'S TALK GOOD KITCHENS.");
+        $response->assertSeeText('THE ROBOTIC INDIA DIFFERENCE');
+        $response->assertSeeText('Planning Your Kitchen?');
 
         $response->assertDontSeeText('Water Purifiers');
         $response->assertDontSeeText('Electric Rice Cookers');
@@ -61,10 +58,10 @@ class PublicFrontendRoutesTest extends TestCase
     {
         $routes = [
             route('about') => 'SAROJ SAMANTA',
-            route('technology') => 'Smart Appliance Technology',
-            route('why-robotic') => 'Why Choose ROBOTIC INDIA',
-            route('warranty-service') => 'Warranty & Service Support',
-            route('dealer-enquiry') => 'BECOME A ROBOTIC INDIA DEALER.',
+            route('technology') => 'Understanding the Details Behind Your Kitchen Chimney.',
+            route('why-robotic') => 'Choosing a Kitchen Chimney Should Feel Simple.',
+            route('warranty-service') => 'Product Support Starts With Clear Information.',
+            route('dealer-enquiry') => 'Explore a Business Association.',
             route('customer-stories') => 'Customer Stories',
             route('faq') => 'Frequently Asked Questions',
             route('contact') => '99329 08036',
