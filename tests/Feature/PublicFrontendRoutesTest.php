@@ -64,7 +64,7 @@ class PublicFrontendRoutesTest extends TestCase
             route('dealer-enquiry') => 'Explore a Business Association.',
             route('customer-stories') => 'Customer Stories',
             route('faq') => 'Frequently Asked Questions',
-            route('contact') => '99329 08036',
+            route('contact') => '+91 76798 41259',
             route('iso-certification') => 'QMS0261971',
             route('privacy-policy') => 'Privacy Policy',
             route('terms-conditions') => 'Terms & Conditions',
@@ -78,9 +78,23 @@ class PublicFrontendRoutesTest extends TestCase
         }
     }
 
-    public function test_only_kitchen_chimneys_category_and_3_chimney_products_render(): void
+    public function test_only_kitchen_chimneys_category_and_5_chimney_products_render(): void
     {
-        $this->get(route('products.index'))->assertOk();
+        $this->get(route('products.index'))
+            ->assertOk()
+            ->assertSeeText('ROBOTIC SAFARY')
+            ->assertSeeText('ROBOTIC NEXON')
+            ->assertSeeText('ROBOTIC RIVA')
+            ->assertSeeText('ROBOTIC GALAXY')
+            ->assertSeeText('ROBOTIC LUXARY')
+            ->assertSeeText('25% OFF')
+            ->assertSee('banner-safary.webp', false)
+            ->assertSee('banner-nexon.webp', false)
+            ->assertSee('banner-riva.webp', false)
+            ->assertSee('banner-galaxy.webp', false)
+            ->assertSee('banner-luxary.webp', false)
+            ->assertSee('aria-roledescription="carousel"', false)
+            ->assertSee('grid-cols-2', false);
 
         $catalog = app(FrontendCatalogService::class);
         $categories = $catalog->categories();
@@ -88,18 +102,27 @@ class PublicFrontendRoutesTest extends TestCase
 
         $this->assertCount(1, $categories);
         $this->assertSame('kitchen-chimneys', $categories[0]['slug']);
-        $this->assertCount(3, $products);
+        $this->assertCount(5, $products);
 
         $this->get(route('products.category', 'kitchen-chimneys'))
             ->assertOk()
-            ->assertSeeText('Kitchen Chimneys');
+            ->assertSeeText('Kitchen Chimneys')
+            ->assertSeeText('25% OFF');
 
         $this->get(route('products.category', 'water-purifiers'))->assertNotFound();
 
         foreach ($products as $product) {
+            $this->assertNotEmpty($product['gallery']);
+            $this->assertSame($product['image'], $product['gallery'][0]['src']);
+            $srcs = array_column($product['gallery'], 'src');
+            $this->assertSame(count($srcs), count(array_unique($srcs)), 'Gallery should not duplicate the primary banner.');
+
             $this->get(route('products.show', $product['slug']))
                 ->assertOk()
-                ->assertSeeText($product['name']);
+                ->assertSeeText($product['name'])
+                ->assertSeeText('25% OFF')
+                ->assertSeeText($product['sale_price_formatted'])
+                ->assertSee("activeSrc: '".asset($product['image'])."'", false);
         }
 
         $this->get('/products/non-existent-model')->assertNotFound();
@@ -172,5 +195,87 @@ class PublicFrontendRoutesTest extends TestCase
         $this->assertStringNotContainsString(route('blog.index'), $footerHtml);
         $this->assertStringNotContainsString(route('faq'), $footerHtml);
         $this->assertStringNotContainsString(route('iso-certification'), $footerHtml);
+    }
+
+    public function test_all_products_navigation_and_new_category_placeholders_render(): void
+    {
+        $html = $this->get(route('home'))->assertOk()->getContent();
+        $this->assertSame(1, preg_match('/<header\b[^>]*>.*?<\/header>/s', $html, $matches));
+        $headerHtml = $matches[0];
+
+        $this->assertStringContainsString('All Products', $headerHtml);
+
+        $kitchenPos = strpos($headerHtml, 'Kitchen Chimney');
+        $roPos = strpos($headerHtml, 'RO Water Purifier');
+        $cookTopPos = strpos($headerHtml, 'Cook Top');
+
+        $this->assertNotFalse($kitchenPos);
+        $this->assertNotFalse($roPos);
+        $this->assertNotFalse($cookTopPos);
+        $this->assertLessThan($roPos, $kitchenPos);
+        $this->assertLessThan($cookTopPos, $roPos);
+
+        $this->get(route('categories.ro-water-purifier'))
+            ->assertOk()
+            ->assertSeeText('RO Water Purifier')
+            ->assertSeeText('Coming Soon');
+
+        $this->get(route('categories.cook-top'))
+            ->assertOk()
+            ->assertSeeText('Cook Top')
+            ->assertSeeText('Coming Soon');
+    }
+
+    public function test_top_header_and_footer_render_contact_and_social_links(): void
+    {
+        $html = $this->get(route('home'))->assertOk()->getContent();
+
+        $this->assertStringContainsString('tel:+917679841259', $html);
+        $this->assertStringContainsString('+91 76798 41259', $html);
+        $this->assertStringContainsString('tel:+919932908036', $html);
+        $this->assertStringContainsString('+91 99329 08036', $html);
+        $this->assertStringContainsString('mailto:roboticindia29@gmail.com', $html);
+        $this->assertStringContainsString('https://www.facebook.com/profile.php?id=61594870197982', $html);
+        $this->assertStringContainsString('https://www.instagram.com/robotic.2025847/', $html);
+        $this->assertStringContainsString('Follow ROBOTIC INDIA on Facebook', $html);
+        $this->assertStringContainsString('Follow ROBOTIC INDIA on Instagram', $html);
+
+        $this->assertSame(1, preg_match('/<header\b[^>]*>.*?<\/header>/s', $html, $headerMatches));
+        $headerHtml = $headerMatches[0];
+        $allProductsPos = strpos($headerHtml, 'All Products');
+        $homeAppliancesPos = strpos($headerHtml, 'Home Appliances');
+        $technologyPos = strpos($headerHtml, 'Technology');
+
+        $this->assertNotFalse($allProductsPos);
+        $this->assertNotFalse($homeAppliancesPos);
+        $this->assertNotFalse($technologyPos);
+        $this->assertLessThan($homeAppliancesPos, $allProductsPos);
+        $this->assertLessThan($technologyPos, $homeAppliancesPos);
+
+        $this->assertSame(1, preg_match('/<footer\b[^>]*>.*?<\/footer>/s', $html, $footerMatches));
+        $footerHtml = $footerMatches[0];
+        $this->assertStringContainsString('tel:+917679841259', $footerHtml);
+        $this->assertStringContainsString('tel:+919932908036', $footerHtml);
+        $this->assertStringContainsString('mailto:roboticindia29@gmail.com', $footerHtml);
+        $this->assertStringContainsString('https://www.facebook.com/profile.php?id=61594870197982', $footerHtml);
+        $this->assertStringContainsString('https://www.instagram.com/robotic.2025847/', $footerHtml);
+    }
+
+    public function test_home_appliances_page_and_category_links_render(): void
+    {
+        $this->get(route('home-appliances'))
+            ->assertOk()
+            ->assertSeeText('Smart Home Appliances for Modern Living')
+            ->assertSeeText('Welcome to ROBOTIC INDIA')
+            ->assertSeeText('Kitchen Chimneys')
+            ->assertSeeText('RO Water Purifiers')
+            ->assertSeeText('Cook Tops')
+            ->assertSeeText('Looking for the Right Home Appliance?')
+            ->assertSee('smart-appliances-hero.webp', false)
+            ->assertSee('cook-top-2brn.webp', false)
+            ->assertSee('banner-galaxy.webp', false)
+            ->assertSee(route('products.index'), false)
+            ->assertSee(route('categories.ro-water-purifier'), false)
+            ->assertSee(route('categories.cook-top'), false);
     }
 }

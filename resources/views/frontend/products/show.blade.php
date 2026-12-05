@@ -26,7 +26,7 @@
                 <x-frontend::product-gallery :product="$product" />
             </div>
 
-            <div class="lg:col-span-7 space-y-6">
+            <div class="lg:col-span-7 space-y-6" x-data="{ selectedIdx: 0, variants: @js($product['variants'] ?? []) }">
                 <div>
                     <span class="inline-flex items-center rounded-[2px] bg-[#F1D477]/25 border border-[#D6A529]/40 px-3 py-1 text-xs font-bold text-[#062B59]">
                         {{ $product['category_name'] }}
@@ -34,6 +34,70 @@
                     <h1 class="font-display mt-3 text-2xl sm:text-4xl font-bold text-[#111318] tracking-tight">{{ $product['name'] }}</h1>
                     <p class="mt-1 text-sm font-semibold text-[#0757A6]">Model: {{ $product['model'] }}</p>
                 </div>
+
+                {{-- Interactive Size & 25% OFF Pricing Block --}}
+                @if (!empty($product['variants']))
+                    <div class="rounded-[4px] bg-[#F7F8FA] border border-[#E2E6EE] p-5 space-y-4">
+                        <div class="flex flex-wrap items-baseline gap-3">
+                            <span class="font-display text-2xl sm:text-3xl font-extrabold text-[#062B59]" x-text="variants[selectedIdx]?.sale_price_formatted">
+                                {{ $product['variants'][0]['sale_price_formatted'] }}
+                            </span>
+                            <span class="text-base text-slate-400 line-through" x-text="variants[selectedIdx]?.mrp_formatted">
+                                {{ $product['variants'][0]['mrp_formatted'] }}
+                            </span>
+                            <span class="inline-flex items-center rounded-[2px] bg-[#D6A529] text-[#031C3D] px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wider">
+                                <span x-text="(variants[selectedIdx]?.discount_percent ?? 25) + '% OFF'">{{ $product['variants'][0]['discount_percent'] }}% OFF</span>
+                            </span>
+                        </div>
+
+                        <div class="space-y-2">
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-600">
+                                Select Size: <span class="text-[#062B59]" x-text="variants[selectedIdx]?.variant_name">{{ $product['variants'][0]['variant_name'] }}</span>
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                @foreach ($product['variants'] as $vIdx => $variant)
+                                    <button
+                                        type="button"
+                                        @click="selectedIdx = {{ $vIdx }}"
+                                        :class="selectedIdx === {{ $vIdx }} ? 'bg-[#062B59] text-white border-[#062B59]' : 'bg-white text-[#111318] border-slate-300 hover:border-[#0757A6]'"
+                                        class="rounded-[4px] border px-4 py-2 text-xs font-bold transition-colors cursor-pointer"
+                                    >
+                                        {{ $variant['size_label'] }}
+                                    </button>
+                                @endforeach
+                            </div>
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-200 overflow-x-auto">
+                            <table class="w-full text-left text-xs">
+                                <thead>
+                                    <tr class="text-slate-500 uppercase tracking-wider">
+                                        <th class="py-1.5 pr-3 font-semibold">Size</th>
+                                        <th class="py-1.5 pr-3 font-semibold">Variant</th>
+                                        <th class="py-1.5 pr-3 font-semibold">MRP</th>
+                                        <th class="py-1.5 font-semibold text-[#062B59]">Sale Price (25% OFF)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    @foreach ($product['variants'] as $variant)
+                                        <tr>
+                                            <td class="py-1.5 pr-3 font-semibold text-[#111318]">{{ $variant['size_label'] }}</td>
+                                            <td class="py-1.5 pr-3 text-slate-600">{{ $variant['variant_name'] }}</td>
+                                            <td class="py-1.5 pr-3 text-slate-400 line-through">{{ $variant['mrp_formatted'] }}</td>
+                                            <td class="py-1.5 font-bold text-[#062B59]">{{ $variant['sale_price_formatted'] }}</td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                @elseif (!empty($product['sale_price_formatted']) && !empty($product['mrp_formatted']))
+                    <div class="rounded-[4px] bg-[#F7F8FA] border border-[#E2E6EE] p-5 flex flex-wrap items-baseline gap-3">
+                        <span class="font-display text-2xl sm:text-3xl font-extrabold text-[#062B59]">{{ $product['sale_price_formatted'] }}</span>
+                        <span class="text-base text-slate-400 line-through">{{ $product['mrp_formatted'] }}</span>
+                        <span class="rounded-[2px] bg-[#D6A529] text-[#031C3D] px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wider">{{ $product['discount_percent'] }}% OFF</span>
+                    </div>
+                @endif
 
                 {{-- Product Overview --}}
                 <div class="space-y-3">

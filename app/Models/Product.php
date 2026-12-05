@@ -14,6 +14,9 @@ class Product extends Model
         'name',
         'slug',
         'model_number',
+        'mrp',
+        'sale_price',
+        'discount_percent',
         'short_description',
         'full_description',
         'main_image',
@@ -34,6 +37,9 @@ class Product extends Model
     protected function casts(): array
     {
         return [
+            'mrp' => 'decimal:2',
+            'sale_price' => 'decimal:2',
+            'discount_percent' => 'integer',
             'is_featured' => 'boolean',
             'is_active' => 'boolean',
             'display_order' => 'integer',
@@ -58,6 +64,11 @@ class Product extends Model
     public function specifications(): HasMany
     {
         return $this->hasMany(ProductSpecification::class)->orderBy('display_order')->orderBy('id');
+    }
+
+    public function variants(): HasMany
+    {
+        return $this->hasMany(ProductVariant::class)->orderBy('display_order')->orderBy('id');
     }
 
     public function enquiries(): HasMany

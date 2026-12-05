@@ -51,27 +51,33 @@
                 <button
                     type="button"
                     @click="productsOpen = !productsOpen"
+                    :aria-expanded="productsOpen.toString()"
                     class="w-full flex items-center justify-between rounded-xl px-3.5 py-2.5 hover:bg-[#F7F8FA] cursor-pointer"
                 >
-                    <span>Kitchen Chimneys</span>
+                    <span>All Products</span>
                     <i data-lucide="chevron-down" class="w-4 h-4 transition-transform" :class="productsOpen ? 'rotate-180' : ''"></i>
                 </button>
                 <div x-show="productsOpen" x-collapse class="pl-4 pr-2 py-1 space-y-1">
-                    <a href="{{ route('products.index') }}" @click="mobileMenuOpen = false" class="block rounded-lg px-3 py-2 text-sm font-semibold text-[#0757A6] hover:bg-[#F7F8FA]">All Kitchen Chimneys</a>
-                    @foreach (($navProducts ?? []) as $prod)
-                        <a href="{{ route('products.show', $prod['slug']) }}" @click="mobileMenuOpen = false" class="block rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-[#F7F8FA] hover:text-[#062B59]">
-                            {{ $prod['name'] }}
-                        </a>
-                    @endforeach
+                    <a href="{{ route('products.index') }}" @click="mobileMenuOpen = false" class="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-semibold text-[#062B59] hover:bg-[#F7F8FA]">
+                        <span>Kitchen Chimney</span>
+                        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
+                    </a>
+                    <a href="{{ route('categories.ro-water-purifier') }}" @click="mobileMenuOpen = false" class="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-[#F7F8FA] hover:text-[#062B59]">
+                        <span>RO Water Purifier</span>
+                        <span class="rounded-[2px] bg-[#D6A529]/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#062B59]">Soon</span>
+                    </a>
+                    <a href="{{ route('categories.cook-top') }}" @click="mobileMenuOpen = false" class="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-[#F7F8FA] hover:text-[#062B59]">
+                        <span>Cook Top</span>
+                        <span class="rounded-[2px] bg-[#D6A529]/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#062B59]">Soon</span>
+                    </a>
                 </div>
             </div>
 
+            <a href="{{ route('home-appliances') }}" @click="mobileMenuOpen = false" class="block rounded-xl px-3.5 py-2.5 hover:bg-[#F7F8FA]">Home Appliances</a>
             <a href="{{ route('technology') }}" @click="mobileMenuOpen = false" class="block rounded-xl px-3.5 py-2.5 hover:bg-[#F7F8FA]">Technology</a>
             <a href="{{ route('why-robotic') }}" @click="mobileMenuOpen = false" class="block rounded-xl px-3.5 py-2.5 hover:bg-[#F7F8FA]">Why Robotic</a>
             <a href="{{ route('warranty-service') }}" @click="mobileMenuOpen = false" class="block rounded-xl px-3.5 py-2.5 hover:bg-[#F7F8FA]">Warranty &amp; Service</a>
             <a href="{{ route('dealer-enquiry') }}" @click="mobileMenuOpen = false" class="block rounded-xl px-3.5 py-2.5 hover:bg-[#F7F8FA]">Dealer Enquiry</a>
-            <a href="{{ route('blog.index') }}" @click="mobileMenuOpen = false" class="block rounded-xl px-3.5 py-2.5 hover:bg-[#F7F8FA]">Journal</a>
-            <a href="{{ route('iso-certification') }}" @click="mobileMenuOpen = false" class="block rounded-xl px-3.5 py-2.5 hover:bg-[#F7F8FA]">ISO Certification</a>
             <a href="{{ route('contact') }}" @click="mobileMenuOpen = false" class="block rounded-xl px-3.5 py-2.5 hover:bg-[#F7F8FA]">Contact</a>
         </nav>
 

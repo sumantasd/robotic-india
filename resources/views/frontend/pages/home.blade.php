@@ -98,10 +98,8 @@
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
-                @foreach ($featuredProducts as $product)
-                    <x-frontend::product-card :product="$product" />
-                @endforeach
+            <div class="reveal">
+                <x-frontend::product-showcase :products="$featuredProducts" />
             </div>
         </div>
     </section>

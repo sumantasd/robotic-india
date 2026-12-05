@@ -57,11 +57,7 @@
                 <h2 class="font-display text-2xl font-bold text-[#111318]">Our Kitchen Chimney Models</h2>
                 <span class="text-xs font-semibold text-slate-500">{{ count($products) }} Approved Models</span>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                @foreach ($products as $product)
-                    <x-frontend::product-card :product="$product" />
-                @endforeach
-            </div>
+            <x-frontend::product-showcase :products="$products" />
         </div>
     </section>
 

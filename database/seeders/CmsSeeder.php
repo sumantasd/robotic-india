@@ -80,12 +80,13 @@ class CmsSeeder extends Seeder
             ['group' => 'homepage', 'key' => 'home_technology_subtitle', 'value' => 'A kitchen chimney should be considered as part of the overall kitchen design, not simply as an isolated appliance.', 'type' => 'textarea', 'label' => 'Technology Section Subtitle'],
             ['group' => 'brand', 'key' => 'brand_intro', 'value' => 'ROBOTIC INDIA focuses exclusively on kitchen chimneys, helping customers explore products that complement modern kitchen designs and everyday cooking needs.', 'type' => 'textarea', 'label' => 'Brand Introduction'],
             ['group' => 'brand', 'key' => 'why_robotic_summary', 'value' => 'Dedicated kitchen chimney focus, clear product information, and responsive customer enquiry support from Purba Medinipur, West Bengal.', 'type' => 'textarea', 'label' => 'Why Robotic Summary'],
-            ['group' => 'contact', 'key' => 'contact_phone', 'value' => config('robotic.brand.phone'), 'type' => 'text', 'label' => 'Contact Phone'],
+            ['group' => 'contact', 'key' => 'contact_phone', 'value' => config('robotic.brand.phone'), 'type' => 'text', 'label' => 'Contact Phone 1'],
+            ['group' => 'contact', 'key' => 'contact_phone_secondary', 'value' => config('robotic.brand.phone_secondary'), 'type' => 'text', 'label' => 'Contact Phone 2'],
             ['group' => 'contact', 'key' => 'contact_email', 'value' => config('robotic.brand.email'), 'type' => 'text', 'label' => 'Contact Email'],
             ['group' => 'contact', 'key' => 'contact_address', 'value' => config('robotic.brand.address'), 'type' => 'textarea', 'label' => 'Registered Address'],
             ['group' => 'footer', 'key' => 'footer_description', 'value' => 'Thoughtful design meets modern technology. ROBOTIC INDIA brings innovative kitchen chimney solutions designed for modern Indian homes.', 'type' => 'textarea', 'label' => 'Footer Brand Description'],
-            ['group' => 'social', 'key' => 'social_facebook', 'value' => '', 'type' => 'url', 'label' => 'Facebook URL (optional)'],
-            ['group' => 'social', 'key' => 'social_instagram', 'value' => '', 'type' => 'url', 'label' => 'Instagram URL (optional)'],
+            ['group' => 'social', 'key' => 'social_facebook', 'value' => 'https://www.facebook.com/profile.php?id=61594870197982', 'type' => 'url', 'label' => 'Facebook URL'],
+            ['group' => 'social', 'key' => 'social_instagram', 'value' => 'https://www.instagram.com/robotic.2025847/', 'type' => 'url', 'label' => 'Instagram URL'],
             ['group' => 'social', 'key' => 'social_youtube', 'value' => '', 'type' => 'url', 'label' => 'YouTube URL (optional)'],
         ];
 

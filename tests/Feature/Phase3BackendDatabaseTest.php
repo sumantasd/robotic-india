@@ -22,19 +22,22 @@ class Phase3BackendDatabaseTest extends TestCase
         $this->seed(ProductCatalogSeeder::class);
     }
 
-    public function test_product_catalog_seeder_creates_only_kitchen_chimneys_and_three_products(): void
+    public function test_product_catalog_seeder_creates_only_kitchen_chimneys_and_five_brochure_products(): void
     {
         $this->assertSame(1, ProductCategory::count());
-        $this->assertSame(3, Product::count());
+        $this->assertSame(5, Product::active()->count());
 
-        $galaxy = Product::with(['category', 'images', 'features', 'specifications'])
+        $galaxy = Product::with(['category', 'images', 'features', 'specifications', 'variants'])
             ->where('slug', 'robotic-galaxy')
             ->firstOrFail();
 
         $this->assertSame('Kitchen Chimneys', $galaxy->category->name);
-        $this->assertGreaterThanOrEqual(1, $galaxy->images->count());
+        $this->assertCount(3, $galaxy->images);
+        $this->assertCount(3, $galaxy->variants);
+        $this->assertEquals(47599.00, (float) $galaxy->variants->firstWhere('size_label', '90 cm')->mrp);
+        $this->assertEquals(35699.25, (float) $galaxy->variants->firstWhere('size_label', '90 cm')->sale_price);
         $this->assertGreaterThanOrEqual(3, $galaxy->features->count());
-        $this->assertGreaterThanOrEqual(3, $galaxy->specifications->count());
+        $this->assertGreaterThanOrEqual(10, $galaxy->specifications->count());
     }
 
     public function test_individual_product_enquiry_persists_with_product_relationship_and_history(): void

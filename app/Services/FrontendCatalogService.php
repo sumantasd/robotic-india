@@ -119,7 +119,7 @@ class FrontendCatalogService
     {
         return Cache::remember('robotic.products', now()->addHour(), fn (): array => Product::query()
             ->active()
-            ->with(['category', 'images', 'features', 'specifications'])
+            ->with(['category', 'images', 'features', 'specifications', 'variants'])
             ->ordered()
             ->get()
             ->map(fn (Product $product): array => $this->mapProduct($product))
@@ -130,7 +130,7 @@ class FrontendCatalogService
     {
         $product = Product::query()
             ->active()
-            ->with(['category', 'images', 'features', 'specifications'])
+            ->with(['category', 'images', 'features', 'specifications', 'variants'])
             ->where('slug', $slug)
             ->first();
 
@@ -142,7 +142,7 @@ class FrontendCatalogService
         return Product::query()
             ->active()
             ->whereHas('category', fn ($q) => $q->where('slug', $categorySlug)->where('is_active', true))
-            ->with(['category', 'images', 'features', 'specifications'])
+            ->with(['category', 'images', 'features', 'specifications', 'variants'])
             ->ordered()
             ->get()
             ->map(fn (Product $product): array => $this->mapProduct($product))
@@ -331,20 +331,73 @@ class FrontendCatalogService
             $specs[$spec->spec_key] = $spec->spec_value;
         }
 
+        $variants = $product->variants
+            ->where('is_active', true)
+            ->values()
+            ->map(function ($variant): array {
+                $mrp = (float) $variant->mrp;
+                $sale = (float) $variant->sale_price;
+
+                return [
+                    'id' => $variant->id,
+                    'size_label' => $variant->size_label,
+                    'variant_name' => $variant->variant_name ?: $variant->size_label,
+                    'mrp' => $mrp,
+                    'sale_price' => $sale,
+                    'discount_percent' => (int) $variant->discount_percent,
+                    'mrp_formatted' => $this->formatInr($mrp),
+                    'sale_price_formatted' => $this->formatInr($sale),
+                ];
+            })
+            ->all();
+
+        $startingVariant = collect($variants)->sortBy('sale_price')->first();
+        $mrp = $startingVariant['mrp'] ?? ($product->mrp !== null ? (float) $product->mrp : null);
+        $salePrice = $startingVariant['sale_price'] ?? ($product->sale_price !== null ? (float) $product->sale_price : null);
+        $discountPercent = $startingVariant['discount_percent'] ?? (int) ($product->discount_percent ?? 25);
+
+        $primarySrc = $product->main_image ?: $product->main_image_fallback;
+        $gallery = [];
+        $seenSrcs = [];
+
+        if ($primarySrc) {
+            $gallery[] = [
+                'label' => $product->name.' Kitchen Chimney',
+                'src' => $primarySrc,
+            ];
+            $seenSrcs[] = $primarySrc;
+            if ($product->main_image_fallback) {
+                $seenSrcs[] = $product->main_image_fallback;
+            }
+        }
+
+        foreach ($product->images as $img) {
+            if ($img->image_path && ! in_array($img->image_path, $seenSrcs, true)) {
+                $gallery[] = [
+                    'label' => $img->alt_text ?: $product->name,
+                    'src' => $img->image_path,
+                ];
+                $seenSrcs[] = $img->image_path;
+            }
+        }
+
         return [
             'id' => $product->id,
             'slug' => $product->slug,
             'name' => $product->name,
             'model' => $product->model_number ?: 'Pending Verification',
+            'mrp' => $mrp,
+            'sale_price' => $salePrice,
+            'discount_percent' => $discountPercent,
+            'mrp_formatted' => $mrp !== null ? $this->formatInr($mrp) : null,
+            'sale_price_formatted' => $salePrice !== null ? $this->formatInr($salePrice) : null,
+            'variants' => $variants,
             'category_slug' => $product->category?->slug ?? 'kitchen-chimneys',
             'category_name' => $product->category?->name ?? 'Kitchen Chimneys',
             'is_featured' => $product->is_featured,
             'image' => $product->main_image,
             'image_fallback' => $product->main_image_fallback ?: $product->main_image,
-            'gallery' => $product->images->map(fn ($img) => [
-                'label' => $img->alt_text ?: $product->name,
-                'src' => $img->image_path,
-            ])->all(),
+            'gallery' => $gallery,
             'reference_note' => $product->reference_note,
             'summary' => $product->short_description,
             'full_description' => $product->full_description,
@@ -358,5 +411,12 @@ class FrontendCatalogService
             'canonical_url' => $product->canonical_url,
             'og_image' => $product->og_image ?: ($product->main_image_fallback ?: $product->main_image),
         ];
+    }
+
+    private function formatInr(float $amount): string
+    {
+        $decimals = abs($amount - round($amount)) > 0.001 ? 2 : 0;
+
+        return '₹'.number_format($amount, $decimals);
     }
 }

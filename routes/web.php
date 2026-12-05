@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Route;
 Route::controller(PageController::class)->group(function (): void {
     Route::get('/', 'home')->name('home');
     Route::get('/about-us', 'about')->name('about');
+    Route::get('/home-appliances', 'homeAppliances')->name('home-appliances');
     Route::get('/technology', 'technology')->name('technology');
     Route::get('/why-robotic', 'whyRobotic')->name('why-robotic');
     Route::get('/warranty-and-service', 'warrantyService')->name('warranty-service');
@@ -20,6 +21,8 @@ Route::controller(PageController::class)->group(function (): void {
     Route::get('/privacy-policy', 'privacyPolicy')->name('privacy-policy');
     Route::get('/terms-and-conditions', 'termsConditions')->name('terms-conditions');
     Route::get('/returns-policy', 'returnsPolicy')->name('returns-policy');
+    Route::get('/ro-water-purifier', 'roWaterPurifier')->name('categories.ro-water-purifier');
+    Route::get('/cook-top', 'cookTop')->name('categories.cook-top');
     Route::get('/sitemap.xml', 'sitemap')->name('sitemap');
     Route::get('/robots.txt', 'robots')->name('robots');
 });

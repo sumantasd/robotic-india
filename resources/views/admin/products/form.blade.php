@@ -66,6 +66,21 @@
                 </div>
             </div>
 
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-slate-100">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Base MRP (₹)</label>
+                    <input type="number" step="0.01" name="mrp" value="{{ old('mrp', $product->mrp) }}" class="w-full rounded-[4px] border border-slate-300 px-3.5 py-2 text-sm" placeholder="e.g. 39999.00">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Discount (%)</label>
+                    <input type="number" min="0" max="99" name="discount_percent" value="{{ old('discount_percent', $product->discount_percent ?? 25) }}" class="w-full rounded-[4px] border border-slate-300 px-3.5 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Base Sale Price (₹, auto if blank)</label>
+                    <input type="number" step="0.01" name="sale_price" value="{{ old('sale_price', $product->sale_price) }}" class="w-full rounded-[4px] border border-slate-300 px-3.5 py-2 text-sm" placeholder="Auto: MRP × 0.75">
+                </div>
+            </div>
+
             <div class="flex flex-wrap gap-6 pt-2">
                 <label class="inline-flex items-center gap-2 text-sm cursor-pointer">
                     <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $product->is_active)) class="rounded border-slate-300 text-[#062B59]">
@@ -93,6 +108,32 @@
             <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">Upload Additional Gallery Images</label>
                 <input type="file" name="gallery_files[]" accept="image/*" multiple class="w-full text-xs text-slate-600">
+            </div>
+        </div>
+
+        <div class="bg-white rounded-[4px] border border-slate-200 p-6 space-y-4">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-[#062B59] pb-2 border-b border-slate-100">Size Variants &amp; Pricing</h2>
+            <p class="text-xs text-slate-500">Leave Sale Price blank to auto-calculate from MRP and Discount %.</p>
+            @php
+                $variants = $product->variants->count() ? $product->variants : collect();
+            @endphp
+            <div class="space-y-2">
+                @foreach ($variants as $variant)
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                        <input type="text" name="variant_sizes[]" value="{{ $variant->size_label }}" placeholder="Size (e.g. 90 cm)" class="rounded-[4px] border border-slate-300 px-3 py-1.5 text-xs">
+                        <input type="text" name="variant_names[]" value="{{ $variant->variant_name }}" placeholder="Variant Name" class="rounded-[4px] border border-slate-300 px-3 py-1.5 text-xs">
+                        <input type="number" step="0.01" name="variant_mrps[]" value="{{ $variant->mrp }}" placeholder="MRP" class="rounded-[4px] border border-slate-300 px-3 py-1.5 text-xs">
+                        <input type="number" min="0" max="99" name="variant_discounts[]" value="{{ $variant->discount_percent }}" placeholder="Disc %" class="rounded-[4px] border border-slate-300 px-3 py-1.5 text-xs">
+                        <input type="number" step="0.01" name="variant_sales[]" value="{{ $variant->sale_price }}" placeholder="Sale Price" class="rounded-[4px] border border-slate-300 px-3 py-1.5 text-xs">
+                    </div>
+                @endforeach
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                    <input type="text" name="variant_sizes[]" value="" placeholder="Add size (e.g. 60 cm)" class="rounded-[4px] border border-slate-300 px-3 py-1.5 text-xs">
+                    <input type="text" name="variant_names[]" value="" placeholder="Variant name" class="rounded-[4px] border border-slate-300 px-3 py-1.5 text-xs">
+                    <input type="number" step="0.01" name="variant_mrps[]" value="" placeholder="MRP" class="rounded-[4px] border border-slate-300 px-3 py-1.5 text-xs">
+                    <input type="number" min="0" max="99" name="variant_discounts[]" value="25" placeholder="Disc %" class="rounded-[4px] border border-slate-300 px-3 py-1.5 text-xs">
+                    <input type="number" step="0.01" name="variant_sales[]" value="" placeholder="Auto if blank" class="rounded-[4px] border border-slate-300 px-3 py-1.5 text-xs">
+                </div>
             </div>
         </div>
 

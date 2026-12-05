@@ -1,0 +1,60 @@
+<x-frontend::layout
+    title="Cook Top — ROBOTIC INDIA"
+    description="ROBOTIC INDIA Cook Top category placeholder. Full Cook Top product details will be available in an upcoming phase."
+>
+    @push('structured-data')
+        @php
+            $breadcrumbSchema = [
+                '@context' => 'https://schema.org',
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'All Products', 'item' => route('products.index')],
+                    ['@type' => 'ListItem', 'position' => 3, 'name' => 'Cook Top', 'item' => route('categories.cook-top')],
+                ],
+            ];
+        @endphp
+        <script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+    @endpush
+
+    <section class="bg-[#031C3D] text-white py-14 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+            <x-frontend::breadcrumb :items="[
+                ['label' => 'All Products', 'url' => route('products.index')],
+                ['label' => 'Cook Top'],
+            ]" />
+            <p class="inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-[#D6A529]">
+                <span class="h-px w-7 bg-[#D6A529]"></span>
+                <span>PRODUCT CATEGORY</span>
+            </p>
+            <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">Cook Top</h1>
+            <p class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+                Explore the upcoming ROBOTIC INDIA Cook Top category. Full product models and verified details will be published here soon.
+            </p>
+        </div>
+    </section>
+
+    <section class="py-16 sm:py-20 bg-[#F7F8FA]">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-[4px] bg-white border border-[#E2E6EE] p-8 sm:p-12 text-center space-y-5 shadow-xs">
+                <span class="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-[4px] bg-[#062B59] text-[#D6A529]">
+                    <i data-lucide="flame" class="w-7 h-7"></i>
+                </span>
+                <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#0757A6]">Category Placeholder</p>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#111318]">Cook Top Collection — Coming Soon</h2>
+                <p class="text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed">
+                    Detailed Cook Top models, specifications, and imagery are scheduled for an upcoming update. Meanwhile, explore our Kitchen Chimneys or reach out to our team for product enquiries.
+                </p>
+                <div class="pt-2 flex flex-wrap justify-center gap-3">
+                    <x-frontend::button :href="route('products.index')" variant="primary" size="md">
+                        <span>Explore Kitchen Chimneys</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </x-frontend::button>
+                    <x-frontend::button :href="route('contact', ['product' => 'Cook Top'])" variant="outline" size="md">
+                        <span>Contact Our Team</span>
+                    </x-frontend::button>
+                </div>
+            </div>
+        </div>
+    </section>
+</x-frontend::layout>

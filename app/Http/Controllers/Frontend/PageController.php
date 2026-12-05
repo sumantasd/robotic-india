@@ -36,6 +36,13 @@ class PageController extends Controller
         ]);
     }
 
+    public function homeAppliances(): View
+    {
+        return view('frontend.pages.home-appliances', [
+            'categories' => $this->catalog->categories(),
+        ]);
+    }
+
     public function technology(): View
     {
         return view('frontend.pages.technology', [
@@ -101,6 +108,16 @@ class PageController extends Controller
     public function returnsPolicy(): View
     {
         return view('frontend.pages.returns-policy');
+    }
+
+    public function roWaterPurifier(): View
+    {
+        return view('frontend.pages.ro-water-purifier');
+    }
+
+    public function cookTop(): View
+    {
+        return view('frontend.pages.cook-top');
     }
 
     public function sitemap(): Response

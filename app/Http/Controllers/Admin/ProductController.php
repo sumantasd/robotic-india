@@ -7,6 +7,7 @@ use App\Models\ActivityLog;
 use App\Models\Media;
 use App\Models\Product;
 use App\Models\ProductCategory;
+use App\Models\ProductVariant;
 use App\Services\FrontendCatalogService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -72,14 +73,14 @@ class ProductController extends Controller
 
     public function show(Product $product): View
     {
-        $product->load(['category', 'images', 'features', 'specifications']);
+        $product->load(['category', 'images', 'features', 'specifications', 'variants']);
 
         return view('admin.products.show', compact('product'));
     }
 
     public function edit(Product $product): View
     {
-        $product->load(['images', 'features', 'specifications']);
+        $product->load(['images', 'features', 'specifications', 'variants']);
 
         return view('admin.products.form', [
             'product' => $product,
@@ -127,6 +128,9 @@ class ProductController extends Controller
             'name' => ['required', 'string', 'max:160'],
             'slug' => ['nullable', 'string', 'max:160', Rule::unique('products', 'slug')->ignore($ignoreId)],
             'model_number' => ['nullable', 'string', 'max:100'],
+            'mrp' => ['nullable', 'numeric', 'min:0', 'max:9999999'],
+            'sale_price' => ['nullable', 'numeric', 'min:0', 'max:9999999'],
+            'discount_percent' => ['nullable', 'integer', 'min:0', 'max:99'],
             'short_description' => ['nullable', 'string', 'max:1000'],
             'full_description' => ['nullable', 'string', 'max:5000'],
             'main_image' => ['nullable', 'string', 'max:255'],
@@ -144,6 +148,10 @@ class ProductController extends Controller
         ]);
 
         $validated['slug'] = ($validated['slug'] ?? null) ?: Str::slug($validated['name']);
+        $validated['discount_percent'] = $validated['discount_percent'] ?? 25;
+        if (isset($validated['mrp']) && $validated['mrp'] !== null && ($validated['sale_price'] ?? null) === null) {
+            $validated['sale_price'] = ProductVariant::calculateSalePrice((float) $validated['mrp'], (int) $validated['discount_percent']);
+        }
         $validated['is_featured'] = $request->boolean('is_featured');
         $validated['is_active'] = $request->boolean('is_active');
         $validated['display_order'] = $validated['display_order'] ?? 0;
@@ -154,6 +162,39 @@ class ProductController extends Controller
 
     private function syncRelations(Request $request, Product $product): void
     {
+        if ($request->has('variant_sizes') && $request->has('variant_mrps')) {
+            $product->variants()->delete();
+            $sizes = $request->input('variant_sizes', []);
+            $names = $request->input('variant_names', []);
+            $mrps = $request->input('variant_mrps', []);
+            $discounts = $request->input('variant_discounts', []);
+            $sales = $request->input('variant_sales', []);
+            $order = 1;
+            foreach ($sizes as $idx => $size) {
+                $sizeLabel = trim((string) $size);
+                $mrpRaw = $mrps[$idx] ?? null;
+                if ($sizeLabel !== '' && is_numeric($mrpRaw)) {
+                    $mrp = (float) $mrpRaw;
+                    $discount = isset($discounts[$idx]) && is_numeric($discounts[$idx])
+                        ? (int) $discounts[$idx]
+                        : (int) ($product->discount_percent ?? 25);
+                    $sale = isset($sales[$idx]) && is_numeric($sales[$idx])
+                        ? (float) $sales[$idx]
+                        : ProductVariant::calculateSalePrice($mrp, $discount);
+
+                    $product->variants()->create([
+                        'size_label' => mb_substr($sizeLabel, 0, 40),
+                        'variant_name' => trim((string) ($names[$idx] ?? '')) ?: null,
+                        'mrp' => $mrp,
+                        'sale_price' => $sale,
+                        'discount_percent' => max(0, min(99, $discount)),
+                        'display_order' => $order++,
+                        'is_active' => true,
+                    ]);
+                }
+            }
+        }
+
         if ($request->has('features_text')) {
             $product->features()->delete();
             $lines = preg_split('/\r\n|\r|\n/', (string) $request->input('features_text')) ?: [];

@@ -4,20 +4,28 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
         <x-frontend::brand-logo variant="light" size="md" />
 
-        <nav class="hidden xl:flex items-center gap-6 text-sm font-semibold text-[#111318]" aria-label="Main Navigation">
+        <nav class="hidden xl:flex items-center gap-4 2xl:gap-5 text-[13px] 2xl:text-sm font-semibold text-[#111318] whitespace-nowrap" aria-label="Main Navigation">
             <a href="{{ route('home') }}" class="hover:text-[#0757A6] transition-colors {{ request()->routeIs('home') ? 'text-[#062B59]' : '' }}">Home</a>
             <a href="{{ route('about') }}" class="hover:text-[#0757A6] transition-colors {{ request()->routeIs('about') ? 'text-[#062B59]' : '' }}">About Us</a>
 
-            <div class="relative" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false">
-                <a
-                    href="{{ route('products.index') }}"
-                    class="inline-flex items-center gap-1 py-2 hover:text-[#0757A6] transition-colors {{ request()->routeIs('products.*') ? 'text-[#062B59]' : '' }}"
-                    @click.prevent="open = !open"
+            <div
+                class="relative"
+                x-data="{ open: false }"
+                @mouseenter="open = true"
+                @mouseleave="open = false"
+                @click.outside="open = false"
+                @keydown.escape.window="open = false"
+            >
+                <button
+                    type="button"
+                    class="inline-flex items-center gap-1 py-2 hover:text-[#0757A6] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0757A6] {{ request()->routeIs('products.*', 'categories.*') ? 'text-[#062B59]' : '' }}"
+                    @click="open = !open"
+                    aria-haspopup="true"
                     :aria-expanded="open.toString()"
                 >
-                    <span>Kitchen Chimneys</span>
+                    <span>All Products</span>
                     <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200" :class="open ? 'rotate-180' : ''"></i>
-                </a>
+                </button>
 
                 <div
                     x-show="open"
@@ -28,32 +36,61 @@
                     x-transition:leave-start="opacity-100 translate-y-0"
                     x-transition:leave-end="opacity-0 translate-y-1"
                     x-cloak
-                    class="absolute left-0 top-full mt-1 w-80 rounded-[4px] bg-white border border-slate-200 shadow-2xl p-4 z-50"
+                    role="menu"
+                    aria-label="All Products Categories"
+                    class="absolute left-0 top-full mt-1 w-72 max-w-[calc(100vw-2rem)] rounded-[4px] bg-white border border-slate-200 shadow-2xl p-2.5 z-50"
                 >
-                    <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-100">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#062B59]">Kitchen Chimneys</span>
-                        <a href="{{ route('products.index') }}" class="text-xs font-semibold text-[#0757A6] hover:underline">View All (3) →</a>
+                    <div class="px-3 pb-2 mb-1.5 border-b border-slate-100 flex items-center justify-between">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#062B59]">Product Categories</span>
+                        <span class="h-1.5 w-1.5 rounded-full bg-[#D6A529]"></span>
                     </div>
                     <div class="space-y-1">
                         <a
                             href="{{ route('products.index') }}"
-                            class="flex items-center gap-2.5 rounded-[4px] px-3 py-2 text-sm font-semibold text-[#062B59] hover:bg-[#F7F8FA] transition-colors"
+                            role="menuitem"
+                            class="group flex items-center justify-between rounded-[4px] px-3 py-2.5 text-sm font-semibold text-[#111318] hover:bg-[#F7F8FA] hover:text-[#062B59] focus-visible:outline-2 focus-visible:outline-[#0757A6] transition-colors"
                         >
-                            <i data-lucide="wind" class="w-4 h-4 text-[#D6A529]"></i>
-                            <span>All Kitchen Chimneys</span>
+                            <span class="flex items-center gap-2.5">
+                                <span class="inline-flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#062B59]/5 text-[#062B59] group-hover:bg-[#062B59] group-hover:text-[#D6A529] transition-colors">
+                                    <i data-lucide="wind" class="w-4 h-4"></i>
+                                </span>
+                                <span>Kitchen Chimney</span>
+                            </span>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-[#0757A6] transition-colors"></i>
                         </a>
-                        @foreach (($navProducts ?? $products) as $prod)
-                            <a
-                                href="{{ route('products.show', $prod['slug']) }}"
-                                class="flex items-center justify-between rounded-[4px] px-3 py-2 text-sm font-medium text-[#252B35] hover:bg-[#F7F8FA] hover:text-[#062B59] transition-colors"
-                            >
-                                <span>{{ $prod['name'] }}</span>
-                                <span class="text-[10px] font-bold uppercase tracking-wider text-[#D6A529]">{{ $prod['model'] }}</span>
-                            </a>
-                        @endforeach
+
+                        <a
+                            href="{{ route('categories.ro-water-purifier') }}"
+                            role="menuitem"
+                            class="group flex items-center justify-between rounded-[4px] px-3 py-2.5 text-sm font-semibold text-[#111318] hover:bg-[#F7F8FA] hover:text-[#062B59] focus-visible:outline-2 focus-visible:outline-[#0757A6] transition-colors"
+                        >
+                            <span class="flex items-center gap-2.5">
+                                <span class="inline-flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#062B59]/5 text-[#062B59] group-hover:bg-[#062B59] group-hover:text-[#D6A529] transition-colors">
+                                    <i data-lucide="droplets" class="w-4 h-4"></i>
+                                </span>
+                                <span>RO Water Purifier</span>
+                            </span>
+                            <span class="rounded-[2px] bg-[#D6A529]/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#062B59]">Soon</span>
+                        </a>
+
+                        <a
+                            href="{{ route('categories.cook-top') }}"
+                            role="menuitem"
+                            class="group flex items-center justify-between rounded-[4px] px-3 py-2.5 text-sm font-semibold text-[#111318] hover:bg-[#F7F8FA] hover:text-[#062B59] focus-visible:outline-2 focus-visible:outline-[#0757A6] transition-colors"
+                        >
+                            <span class="flex items-center gap-2.5">
+                                <span class="inline-flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#062B59]/5 text-[#062B59] group-hover:bg-[#062B59] group-hover:text-[#D6A529] transition-colors">
+                                    <i data-lucide="flame" class="w-4 h-4"></i>
+                                </span>
+                                <span>Cook Top</span>
+                            </span>
+                            <span class="rounded-[2px] bg-[#D6A529]/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#062B59]">Soon</span>
+                        </a>
                     </div>
                 </div>
             </div>
+
+            <a href="{{ route('home-appliances') }}" class="hover:text-[#0757A6] transition-colors {{ request()->routeIs('home-appliances') ? 'text-[#062B59]' : '' }}">Home Appliances</a>
 
             <a href="{{ route('technology') }}" class="hover:text-[#0757A6] transition-colors {{ request()->routeIs('technology') ? 'text-[#062B59]' : '' }}">Technology</a>
             <a href="{{ route('why-robotic') }}" class="hover:text-[#0757A6] transition-colors {{ request()->routeIs('why-robotic') ? 'text-[#062B59]' : '' }}">Why Robotic</a>

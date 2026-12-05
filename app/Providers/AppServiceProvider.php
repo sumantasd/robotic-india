@@ -34,6 +34,9 @@ class AppServiceProvider extends ServiceProvider
             if (! array_key_exists('navProducts', $view->getData())) {
                 $view->with('navProducts', $catalog->products());
             }
+            if (! array_key_exists('siteSettings', $view->getData()) && Schema::hasTable('website_settings')) {
+                $view->with('siteSettings', $catalog->settings());
+            }
             if (! array_key_exists('seoMeta', $view->getData()) && Schema::hasTable('seo_pages') && Schema::hasTable('website_settings')) {
                 $view->with('seoMeta', app(SeoService::class)->resolveForRoute(request()->route()?->getName()));
             }
