@@ -84,7 +84,7 @@
                                 </span>
                                 <span>Cook Top</span>
                             </span>
-                            <span class="rounded-[2px] bg-[#D6A529]/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#062B59]">Soon</span>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-[#0757A6] transition-colors"></i>
                         </a>
                     </div>
                 </div>

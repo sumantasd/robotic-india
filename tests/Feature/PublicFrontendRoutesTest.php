@@ -215,6 +215,12 @@ class PublicFrontendRoutesTest extends TestCase
         $this->assertLessThan($roPos, $kitchenPos);
         $this->assertLessThan($cookTopPos, $roPos);
 
+        // RO Water Purifier keeps Soon badge; Cook Top no longer has Soon badge
+        $roToCookTopSegment = substr($headerHtml, $roPos, $cookTopPos - $roPos);
+        $cookTopTailSegment = substr($headerHtml, $cookTopPos, 350);
+        $this->assertStringContainsString('Soon', $roToCookTopSegment);
+        $this->assertStringNotContainsString('Soon', $cookTopTailSegment);
+
         $this->get(route('categories.ro-water-purifier'))
             ->assertOk()
             ->assertSeeText('RO Water Purifier')
@@ -261,21 +267,56 @@ class PublicFrontendRoutesTest extends TestCase
         $this->assertStringContainsString('https://www.instagram.com/robotic.2025847/', $footerHtml);
     }
 
-    public function test_home_appliances_page_and_category_links_render(): void
+    public function test_cook_top_product_renders_when_seeded(): void
     {
-        $this->get(route('home-appliances'))
+        $this->seed(\Database\Seeders\CookTopProductSeeder::class);
+
+        $this->assertSame(6, \App\Models\Product::active()->count());
+
+        $this->get(route('categories.cook-top'))
             ->assertOk()
-            ->assertSeeText('Smart Home Appliances for Modern Living')
+            ->assertSeeText('ROBOTIC Two Burner Glass Top Gas Stove')
+            ->assertSee('robotic-two-burner-glass-top-gas-stove.png', false);
+
+        $this->get(route('products.category', 'cook-top'))
+            ->assertOk()
+            ->assertSeeText('ROBOTIC Two Burner Glass Top Gas Stove');
+
+        $this->get(route('products.show', 'robotic-two-burner-glass-top-gas-stove'))
+            ->assertOk()
+            ->assertSeeText('ROBOTIC Two Burner Glass Top Gas Stove')
+            ->assertSeeText('2BRN GLASS SMART')
+            ->assertSeeText('₹5,353')
+            ->assertSeeText('5.5 KG Approx.')
+            ->assertSeeText('570 × 275 × 160 mm')
+            ->assertSeeText('November 2026')
+            ->assertSeeText('SAROD ENTERPRISES')
+            ->assertSeeText('Premium black toughened glass top gas stove featuring two brass burners and a sleek, modern design.')
+            ->assertSee('robotic-two-burner-glass-top-gas-stove.png', false)
+            ->assertDontSeeText('25% OFF');
+    }
+
+    public function test_home_appliances_page_renders_brand_overview_without_product_details(): void
+    {
+        $html = $this->get(route('home-appliances'))
+            ->assertOk()
+            ->assertSeeText('Smart Solutions for Better Everyday Living')
             ->assertSeeText('Welcome to ROBOTIC INDIA')
-            ->assertSeeText('Kitchen Chimneys')
-            ->assertSeeText('RO Water Purifiers')
-            ->assertSeeText('Cook Tops')
-            ->assertSeeText('Looking for the Right Home Appliance?')
-            ->assertSee('smart-appliances-hero.webp', false)
-            ->assertSee('cook-top-2brn.webp', false)
-            ->assertSee('banner-galaxy.webp', false)
-            ->assertSee(route('products.index'), false)
-            ->assertSee(route('categories.ro-water-purifier'), false)
-            ->assertSee(route('categories.cook-top'), false);
+            ->assertSeeText('Our Commitment to Better Living')
+            ->assertSeeText('Quality First')
+            ->assertSeeText('Thoughtful Innovation')
+            ->assertSeeText('Customer Satisfaction')
+            ->assertSeeText('Reliable Service')
+            ->assertSeeText('Why Choose ROBOTIC INDIA?')
+            ->assertSeeText('Making Everyday Living Better')
+            ->getContent();
+
+        $this->assertSame(1, preg_match('/<main\b[^>]*>.*?<\/main>/s', $html, $mainMatches));
+        $mainHtml = $mainMatches[0];
+        $this->assertStringNotContainsString('Kitchen Chimney', $mainHtml);
+        $this->assertStringNotContainsString('RO Water Purifier', $mainHtml);
+        $this->assertStringNotContainsString('Cook Top', $mainHtml);
+        $this->assertStringNotContainsString('ROBOTIC GALAXY', $mainHtml);
+        $this->assertStringNotContainsString('₹', $mainHtml);
     }
 }

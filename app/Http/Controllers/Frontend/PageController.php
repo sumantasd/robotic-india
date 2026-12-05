@@ -117,7 +117,9 @@ class PageController extends Controller
 
     public function cookTop(): View
     {
-        return view('frontend.pages.cook-top');
+        return view('frontend.pages.cook-top', [
+            'products' => $this->catalog->productsByCategory('cook-top'),
+        ]);
     }
 
     public function sitemap(): Response

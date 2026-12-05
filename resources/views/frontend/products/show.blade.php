@@ -95,7 +95,15 @@
                     <div class="rounded-[4px] bg-[#F7F8FA] border border-[#E2E6EE] p-5 flex flex-wrap items-baseline gap-3">
                         <span class="font-display text-2xl sm:text-3xl font-extrabold text-[#062B59]">{{ $product['sale_price_formatted'] }}</span>
                         <span class="text-base text-slate-400 line-through">{{ $product['mrp_formatted'] }}</span>
-                        <span class="rounded-[2px] bg-[#D6A529] text-[#031C3D] px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wider">{{ $product['discount_percent'] }}% OFF</span>
+                        @if (!empty($product['discount_percent']))
+                            <span class="rounded-[2px] bg-[#D6A529] text-[#031C3D] px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wider">{{ $product['discount_percent'] }}% OFF</span>
+                        @endif
+                    </div>
+                @elseif (!empty($product['mrp_formatted']))
+                    <div class="rounded-[4px] bg-[#F7F8FA] border border-[#E2E6EE] p-5 flex flex-wrap items-baseline gap-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">MRP</span>
+                        <span class="font-display text-2xl sm:text-3xl font-extrabold text-[#062B59]">{{ $product['mrp_formatted'] }}</span>
+                        <span class="text-xs text-slate-500">(Incl. of all taxes)</span>
                     </div>
                 @endif
 
@@ -141,17 +149,19 @@
                 </div>
 
                 {{-- Product Specifications --}}
-                <div class="pt-6 border-t border-slate-200 space-y-4">
-                    <h2 class="text-sm font-bold uppercase tracking-wider text-[#111318]">Product Specifications</h2>
-                    <dl class="divide-y divide-slate-100 rounded-[4px] border border-slate-200 overflow-hidden">
-                        @foreach ($product['specifications'] as $specKey => $specVal)
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1 px-4 py-3 bg-white text-sm">
-                                <dt class="font-semibold text-slate-600">{{ $specKey }}</dt>
-                                <dd class="sm:col-span-2 text-[#111318]">{{ $specVal }}</dd>
-                            </div>
-                        @endforeach
-                    </dl>
-                </div>
+                @if (!empty($product['specifications']))
+                    <div class="pt-6 border-t border-slate-200 space-y-4">
+                        <h2 class="text-sm font-bold uppercase tracking-wider text-[#111318]">Product Specifications</h2>
+                        <dl class="divide-y divide-slate-100 rounded-[4px] border border-slate-200 overflow-hidden">
+                            @foreach ($product['specifications'] as $specKey => $specVal)
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-1 px-4 py-3 bg-white text-sm">
+                                    <dt class="font-semibold text-slate-600">{{ $specKey }}</dt>
+                                    <dd class="sm:col-span-2 text-[#111318]">{{ $specVal }}</dd>
+                                </div>
+                            @endforeach
+                        </dl>
+                    </div>
+                @endif
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div class="rounded-[4px] bg-[#F7F8FA] border border-slate-200 p-4">
@@ -237,9 +247,9 @@
             $productSchema = [
                 '@context' => 'https://schema.org',
                 '@type' => 'Product',
-                'name' => $product['name'].' Kitchen Chimney',
+                'name' => $product['name'],
                 'model' => $product['model'],
-                'category' => 'Kitchen Chimneys',
+                'category' => $product['category_name'],
                 'description' => $product['summary'],
                 'image' => asset($product['image_fallback'] ?? $product['image']),
                 'brand' => [

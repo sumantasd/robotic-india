@@ -65,7 +65,7 @@
                             All Kitchen Chimneys
                         </a>
                     </li>
-                    @foreach (($products ?: ($navProducts ?? [])) as $prod)
+                    @foreach (collect($products ?: ($navProducts ?? []))->where('category_slug', 'kitchen-chimneys') as $prod)
                         <li>
                             <a href="{{ route('products.show', $prod['slug']) }}" class="hover:text-[#F1D477] transition-colors">
                                 {{ $prod['name'] }}

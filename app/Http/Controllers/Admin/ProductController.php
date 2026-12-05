@@ -149,7 +149,7 @@ class ProductController extends Controller
 
         $validated['slug'] = ($validated['slug'] ?? null) ?: Str::slug($validated['name']);
         $validated['discount_percent'] = $validated['discount_percent'] ?? 25;
-        if (isset($validated['mrp']) && $validated['mrp'] !== null && ($validated['sale_price'] ?? null) === null) {
+        if (isset($validated['mrp']) && $validated['mrp'] !== null && ($validated['sale_price'] ?? null) === null && (int) $validated['discount_percent'] > 0) {
             $validated['sale_price'] = ProductVariant::calculateSalePrice((float) $validated['mrp'], (int) $validated['discount_percent']);
         }
         $validated['is_featured'] = $request->boolean('is_featured');

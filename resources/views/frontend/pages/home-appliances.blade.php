@@ -1,15 +1,13 @@
 @php
     $phone = ($siteSettings['contact_phone'] ?? null) ?: config('robotic.brand.phone');
-    $telHref = 'tel:'.preg_replace('/(?!^\+)[^\d]/', '', $phone);
-    $email = ($siteSettings['contact_email'] ?? null) ?: config('robotic.brand.email');
     $waRaw = preg_replace('/\D+/', '', $phone);
     $waNumber = strlen($waRaw) === 10 ? '91'.$waRaw : $waRaw;
-    $waText = urlencode('Hello ROBOTIC INDIA, I would like to enquire about your Home Appliances.');
+    $waText = urlencode('Hello ROBOTIC INDIA, I would like to learn more about your brand and services.');
 @endphp
 
 <x-frontend::layout
-    title="Home Appliances – Kitchen Chimneys, RO Purifiers & Cook Tops | ROBOTIC INDIA"
-    description="Explore ROBOTIC INDIA home appliances, including kitchen chimneys, upcoming RO water purifiers and cook tops. Contact us for product details and enquiries."
+    title="Home Appliances | ROBOTIC INDIA"
+    description="Discover ROBOTIC INDIA Home Appliances — smart solutions for better everyday living focused on quality, thoughtful innovation, and customer satisfaction."
 >
     @push('structured-data')
         @php
@@ -25,24 +23,24 @@
         <script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
     @endpush
 
-    {{-- Section 1: Hero --}}
+    {{-- 1. Hero Section --}}
     <section class="bg-[#031C3D] text-white py-14 sm:py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div class="lg:col-span-7 space-y-5">
                 <x-frontend::breadcrumb :items="[['label' => 'Home Appliances']]" />
                 <p class="inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-[#D6A529]">
                     <span class="h-px w-7 bg-[#D6A529]"></span>
-                    <span>ROBOTIC INDIA HOME APPLIANCES</span>
+                    <span>ROBOTIC INDIA</span>
                 </p>
                 <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.08]">
-                    Smart Home Appliances for Modern Living
+                    Smart Solutions for Better Everyday Living
                 </h1>
                 <p class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
-                    Discover practical, reliable and thoughtfully designed home appliance solutions from ROBOTIC INDIA. We aim to make everyday household tasks easier with products focused on convenience, performance and value.
+                    Discover a world of convenience, comfort, and thoughtful innovation with ROBOTIC INDIA. We are committed to making everyday household living simpler through quality-focused solutions and a customer-first approach.
                 </p>
                 <div class="pt-2 flex flex-wrap gap-3">
-                    <x-frontend::button href="#appliance-categories" variant="gold" size="md">
-                        <span>Explore Products</span>
+                    <x-frontend::button :href="route('about')" variant="gold" size="md">
+                        <span>Explore ROBOTIC INDIA</span>
                         <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </x-frontend::button>
                     <x-frontend::button :href="route('contact')" variant="outline-light" size="md">
@@ -51,170 +49,114 @@
                 </div>
             </div>
 
+            {{-- Clean Brand-Focused Visual --}}
             <div class="lg:col-span-5">
-                <div class="rounded-[4px] overflow-hidden border border-white/15 bg-[#062B59] p-2.5 shadow-xl">
-                    <picture>
-                        <source srcset="{{ asset('images/appliances/smart-appliances-hero.webp') }}" type="image/webp">
-                        <img
-                            src="{{ asset('images/appliances/smart-appliances-hero.jpg') }}"
-                            alt="ROBOTIC INDIA Smart Home Appliances in a modern Indian kitchen"
-                            class="w-full aspect-[4/5] sm:aspect-square object-cover rounded-[2px]"
-                        >
-                    </picture>
+                <div class="rounded-[4px] bg-gradient-to-br from-[#062B59] to-[#02142D] border border-[#D6A529]/30 p-8 sm:p-10 shadow-xl space-y-6">
+                    <x-frontend::brand-logo variant="dark" size="lg" :linked="false" />
+                    <div class="h-px w-full bg-white/10"></div>
+                    <div class="grid grid-cols-2 gap-4 text-xs">
+                        <div class="rounded-[4px] bg-white/5 border border-white/10 p-4 space-y-1.5">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-[#D6A529]"></i>
+                            <p class="font-bold text-white">Quality First</p>
+                            <p class="text-slate-300 leading-relaxed">Dependable standards for modern homes.</p>
+                        </div>
+                        <div class="rounded-[4px] bg-white/5 border border-white/10 p-4 space-y-1.5">
+                            <i data-lucide="sparkles" class="w-5 h-5 text-[#D6A529]"></i>
+                            <p class="font-bold text-white">Thoughtful Living</p>
+                            <p class="text-slate-300 leading-relaxed">Practical convenience every day.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    {{-- Section 2: Introduction --}}
-    <section class="py-14 sm:py-16 bg-white border-b border-[#E2E6EE]">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+    {{-- 2. Introduction Section --}}
+    <section class="py-16 bg-white border-b border-[#E2E6EE]">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
             <p class="inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-[#062B59]">
                 <span class="h-px w-7 bg-[#D6A529]"></span>
-                <span>ABOUT OUR RANGE</span>
+                <span>OUR PURPOSE</span>
                 <span class="h-px w-7 bg-[#D6A529]"></span>
             </p>
-            <h2 class="font-display text-2xl sm:text-4xl font-bold text-[#111318]">Welcome to ROBOTIC INDIA</h2>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#111318]">Welcome to ROBOTIC INDIA</h2>
             <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                ROBOTIC INDIA brings together a growing range of home appliance solutions designed for modern households. Our focus is on practical functionality, thoughtful design and customer-oriented service.
+                ROBOTIC INDIA is dedicated to bringing quality, reliability, and innovation into everyday living. We believe that a better home begins with thoughtful solutions, dependable quality, and a commitment to customer satisfaction.
             </p>
             <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Explore our product categories and contact our team for product information, availability and enquiries.
+                Our focus is to create a brand that people can trust through consistent service, responsible business practices, and a vision for better living.
             </p>
         </div>
     </section>
 
-    {{-- Section 3: Product Categories --}}
-    <section id="appliance-categories" class="py-16 sm:py-20 bg-[#F7F8FA]">
+    {{-- 3. Brand Values Section --}}
+    <section class="py-16 sm:py-20 bg-[#F7F8FA]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             <div class="text-center max-w-2xl mx-auto space-y-2">
-                <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#062B59]">Product Categories</p>
-                <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#111318]">Explore Our Appliance Categories</h2>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-                {{-- Card 1: Kitchen Chimneys --}}
-                <article class="bg-white rounded-[4px] border border-[#E2E6EE] overflow-hidden flex flex-col hover:border-[#0757A6]/50 hover:shadow-lg transition-all">
-                    <div class="relative aspect-square bg-white border-b border-slate-100 p-4 overflow-hidden">
-                        <picture>
-                            <source srcset="{{ asset('images/products/banner-galaxy.webp') }}" type="image/webp">
-                            <img
-                                src="{{ asset('images/products/banner-galaxy.jpg') }}"
-                                alt="ROBOTIC INDIA Kitchen Chimneys Collection"
-                                loading="lazy"
-                                class="w-full h-full object-contain"
-                            >
-                        </picture>
-                        <span class="absolute top-3 left-3 rounded-[2px] bg-[#062B59] text-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider">Available Now</span>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
-                        <div class="space-y-2">
-                            <h3 class="font-display text-xl font-bold text-[#111318]">Kitchen Chimneys</h3>
-                            <p class="text-sm text-slate-600 leading-relaxed">
-                                Explore ROBOTIC INDIA kitchen chimneys designed to support a cleaner and more comfortable cooking environment.
-                            </p>
-                        </div>
-                        <x-frontend::button :href="route('products.index')" variant="primary" size="sm" class="w-full">
-                            <span>Explore Kitchen Chimneys</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                        </x-frontend::button>
-                    </div>
-                </article>
-
-                {{-- Card 2: RO Water Purifiers --}}
-                <article class="bg-white rounded-[4px] border border-[#E2E6EE] overflow-hidden flex flex-col hover:border-[#0757A6]/50 hover:shadow-lg transition-all">
-                    <div class="relative aspect-square bg-gradient-to-br from-[#F7F8FA] to-[#EEF1F5] border-b border-slate-100 p-6 flex flex-col items-center justify-center text-center space-y-3">
-                        <span class="inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#062B59] text-[#D6A529] shadow-md">
-                            <i data-lucide="droplets" class="w-8 h-8"></i>
-                        </span>
-                        <span class="rounded-[2px] bg-[#D6A529]/20 text-[#062B59] px-3 py-1 text-xs font-extrabold uppercase tracking-wider">Coming Soon</span>
-                        <p class="text-xs text-slate-500 max-w-[220px]">RO Water Purifier range details will be announced soon.</p>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
-                        <div class="space-y-2">
-                            <h3 class="font-display text-xl font-bold text-[#111318]">RO Water Purifiers</h3>
-                            <p class="text-sm text-slate-600 leading-relaxed">
-                                Discover our upcoming RO water purifier range. Product information and availability will be announced soon.
-                            </p>
-                        </div>
-                        <x-frontend::button :href="route('categories.ro-water-purifier')" variant="outline" size="sm" class="w-full">
-                            <span>View Category Update</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                        </x-frontend::button>
-                    </div>
-                </article>
-
-                {{-- Card 3: Cook Tops --}}
-                <article class="bg-white rounded-[4px] border border-[#E2E6EE] overflow-hidden flex flex-col hover:border-[#0757A6]/50 hover:shadow-lg transition-all">
-                    <div class="relative aspect-square bg-white border-b border-slate-100 p-4 overflow-hidden">
-                        <picture>
-                            <source srcset="{{ asset('images/appliances/cook-top-2brn.webp') }}" type="image/webp">
-                            <img
-                                src="{{ asset('images/appliances/cook-top-2brn.jpg') }}"
-                                alt="ROBOTIC INDIA Two-Burner Black Glass Cook Top"
-                                loading="lazy"
-                                class="w-full h-full object-contain"
-                            >
-                        </picture>
-                        <span class="absolute top-3 left-3 rounded-[2px] bg-[#D6A529] text-[#031C3D] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider">Upcoming Details</span>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
-                        <div class="space-y-2">
-                            <h3 class="font-display text-xl font-bold text-[#111318]">Cook Tops</h3>
-                            <p class="text-sm text-slate-600 leading-relaxed">
-                                Explore our cook top range, designed to complement modern kitchen spaces with practical cooking solutions.
-                            </p>
-                        </div>
-                        <x-frontend::button :href="route('categories.cook-top')" variant="primary" size="sm" class="w-full">
-                            <span>Explore Cook Tops</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                        </x-frontend::button>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    {{-- Section 4: Why Choose ROBOTIC INDIA? --}}
-    <section class="py-16 sm:py-20 bg-white border-t border-[#E2E6EE]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-            <div class="text-center max-w-2xl mx-auto">
-                <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#062B59]">Our Philosophy</p>
-                <h2 class="font-display mt-2 text-3xl sm:text-4xl font-bold text-[#111318]">Why Choose ROBOTIC INDIA?</h2>
+                <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#062B59]">Brand Values</p>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#111318]">Our Commitment to Better Living</h2>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 @foreach ([
-                    ['icon' => 'wrench', 'title' => 'Practical Product Solutions', 'desc' => 'Appliance categories selected around everyday household cooking and kitchen routines.'],
-                    ['icon' => 'sparkles', 'title' => 'Modern Design Focus', 'desc' => 'Clean silhouettes and black-glass finishes suited to contemporary Indian kitchens.'],
-                    ['icon' => 'headphones', 'title' => 'Customer-oriented Support', 'desc' => 'Direct phone, email, and enquiry channels for product questions before you buy.'],
-                    ['icon' => 'layers', 'title' => 'Growing Product Range', 'desc' => 'Expanding thoughtfully from Kitchen Chimneys into RO Water Purifiers and Cook Tops.'],
-                ] as $benefit)
+                    ['icon' => 'award', 'title' => 'Quality First', 'desc' => 'We believe in maintaining quality and reliability in everything we do.'],
+                    ['icon' => 'lightbulb', 'title' => 'Thoughtful Innovation', 'desc' => 'We embrace modern ideas to make everyday living more convenient.'],
+                    ['icon' => 'heart-handshake', 'title' => 'Customer Satisfaction', 'desc' => 'Building lasting relationships through trust, care, and dependable support.'],
+                    ['icon' => 'headphones', 'title' => 'Reliable Service', 'desc' => 'We value long-term customer relationships and responsible after-sales support.'],
+                ] as $val)
                     <x-frontend::feature-card
-                        :icon="$benefit['icon']"
-                        :title="$benefit['title']"
-                        :description="$benefit['desc']"
+                        :icon="$val['icon']"
+                        :title="$val['title']"
+                        :description="$val['desc']"
                     />
                 @endforeach
             </div>
         </div>
     </section>
 
-    {{-- Section 5: Enquiry CTA --}}
+    {{-- 4. Why Choose ROBOTIC INDIA? --}}
+    <section class="py-16 sm:py-20 bg-white border-t border-[#E2E6EE]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-5 space-y-4">
+                <p class="inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-[#062B59]">
+                    <span class="h-px w-7 bg-[#D6A529]"></span>
+                    <span>OUR PRINCIPLES</span>
+                </p>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#111318]">Why Choose ROBOTIC INDIA?</h2>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    Our commitment goes beyond everyday solutions. We focus on quality, trust, customer satisfaction, and building a brand that grows with the needs of modern households.
+                </p>
+            </div>
+
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                @foreach ([
+                    ['icon' => 'check-circle-2', 'title' => 'Commitment to Quality'],
+                    ['icon' => 'users', 'title' => 'Customer-Focused Approach'],
+                    ['icon' => 'trending-up', 'title' => 'Continuous Improvement'],
+                    ['icon' => 'shield-check', 'title' => 'Trusted Brand Values'],
+                ] as $point)
+                    <div class="rounded-[4px] bg-[#F7F8FA] border border-[#E2E6EE] p-5 flex items-center gap-3.5">
+                        <span class="inline-flex h-10 w-10 items-center justify-center rounded-[4px] bg-[#062B59] text-[#D6A529] shrink-0">
+                            <i data-lucide="{{ $point['icon'] }}" class="w-5 h-5"></i>
+                        </span>
+                        <h3 class="font-display text-base font-bold text-[#111318]">{{ $point['title'] }}</h3>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- 5. Final CTA Section --}}
     <section class="py-16 bg-[#062B59] text-white">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
-            <h2 class="font-display text-3xl sm:text-4xl font-bold">Looking for the Right Home Appliance?</h2>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold">Making Everyday Living Better</h2>
             <p class="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto leading-relaxed">
-                Our team is ready to help you with product information and enquiries. Contact ROBOTIC INDIA to learn more about our product range.
+                We believe in creating meaningful value through quality, innovation, and customer trust. Connect with ROBOTIC INDIA to learn more about our brand and services.
             </p>
             <div class="pt-2 flex flex-wrap justify-center gap-3">
-                <x-frontend::button :href="$telHref" variant="gold" size="md">
-                    <i data-lucide="phone" class="w-4 h-4"></i>
-                    <span>Call Now</span>
-                </x-frontend::button>
-                <x-frontend::button :href="'mailto:'.$email" variant="outline-light" size="md">
-                    <i data-lucide="mail" class="w-4 h-4"></i>
-                    <span>Email Us</span>
+                <x-frontend::button :href="route('contact')" variant="gold" size="md">
+                    <span>Contact Us</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </x-frontend::button>
                 @if ($waNumber)
                     <x-frontend::button :href="'https://wa.me/'.$waNumber.'?text='.$waText" target="_blank" rel="noopener noreferrer" variant="outline-light" size="md">

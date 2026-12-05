@@ -45,6 +45,14 @@
                 @if (!empty($product['variants']) && count($product['variants']) > 1)
                     <p class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5">Starting price ({{ count($product['variants']) }} sizes)</p>
                 @endif
+            @elseif (!empty($product['mrp_formatted']))
+                <div class="mt-2 flex flex-wrap items-baseline gap-1.5">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">MRP</span>
+                    <span class="font-display text-sm sm:text-lg font-extrabold text-[#062B59]">
+                        {{ $product['mrp_formatted'] }}
+                    </span>
+                </div>
+                <p class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5">Incl. of all taxes</p>
             @endif
 
             <p class="hidden sm:line-clamp-2 mt-2 text-xs leading-relaxed text-slate-600">{{ $product['summary'] }}</p>

@@ -14,7 +14,7 @@ class ProductController extends Controller
     {
         return view('frontend.products.index', [
             'categories' => $this->catalog->categories(),
-            'products' => $this->catalog->products(),
+            'products' => $this->catalog->productsByCategory('kitchen-chimneys'),
         ]);
     }
 
@@ -36,6 +36,7 @@ class ProductController extends Controller
         abort_if(! $product, 404);
 
         $relatedProducts = collect($this->catalog->products())
+            ->where('category_slug', $product['category_slug'])
             ->where('slug', '!=', $slug)
             ->take(3)
             ->values()

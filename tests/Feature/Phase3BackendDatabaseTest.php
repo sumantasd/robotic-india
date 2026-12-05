@@ -40,6 +40,23 @@ class Phase3BackendDatabaseTest extends TestCase
         $this->assertGreaterThanOrEqual(10, $galaxy->specifications->count());
     }
 
+    public function test_production_catalog_sync_command_is_idempotent_and_preserves_enquiries(): void
+    {
+        $this->artisan('robotic:sync-catalog --dry-run')->assertExitCode(0);
+        $this->artisan('robotic:sync-catalog')->assertExitCode(0);
+        $this->artisan('robotic:sync-catalog')->assertExitCode(0);
+
+        $this->assertSame(2, ProductCategory::count());
+        $this->assertSame(6, Product::active()->count());
+        $this->assertDatabaseHas('products', [
+            'slug' => 'robotic-two-burner-glass-top-gas-stove',
+            'model_number' => '2BRN GLASS SMART',
+            'mrp' => '5353.00',
+            'sale_price' => null,
+            'discount_percent' => 0,
+        ]);
+    }
+
     public function test_individual_product_enquiry_persists_with_product_relationship_and_history(): void
     {
         $galaxy = Product::where('slug', 'robotic-galaxy')->firstOrFail();

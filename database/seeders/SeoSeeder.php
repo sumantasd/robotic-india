@@ -59,9 +59,9 @@ class SeoSeeder extends Seeder
                 'page_key' => 'home-appliances',
                 'page_name' => 'Home Appliances',
                 'route_name' => 'home-appliances',
-                'meta_title' => 'Home Appliances – Kitchen Chimneys, RO Purifiers & Cook Tops | ROBOTIC INDIA',
-                'meta_description' => 'Explore ROBOTIC INDIA home appliances, including kitchen chimneys, upcoming RO water purifiers and cook tops. Contact us for product details and enquiries.',
-                'meta_keywords' => 'ROBOTIC INDIA home appliances, kitchen chimneys, RO water purifiers, cook tops',
+                'meta_title' => 'Home Appliances | ROBOTIC INDIA',
+                'meta_description' => 'Discover ROBOTIC INDIA Home Appliances — smart solutions for better everyday living focused on quality, thoughtful innovation, and customer satisfaction.',
+                'meta_keywords' => 'ROBOTIC INDIA, home appliances, everyday living, quality, innovation',
                 'is_indexable' => true,
             ],
             [

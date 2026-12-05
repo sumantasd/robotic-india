@@ -66,9 +66,9 @@
                         <span>RO Water Purifier</span>
                         <span class="rounded-[2px] bg-[#D6A529]/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#062B59]">Soon</span>
                     </a>
-                    <a href="{{ route('categories.cook-top') }}" @click="mobileMenuOpen = false" class="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-[#F7F8FA] hover:text-[#062B59]">
+                    <a href="{{ route('categories.cook-top') }}" @click="mobileMenuOpen = false" class="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-semibold text-[#062B59] hover:bg-[#F7F8FA]">
                         <span>Cook Top</span>
-                        <span class="rounded-[2px] bg-[#D6A529]/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#062B59]">Soon</span>
+                        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
                     </a>
                 </div>
             </div>
